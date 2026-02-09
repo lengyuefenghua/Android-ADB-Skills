@@ -1,0 +1,22 @@
+# Python 缓存
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# 依赖包目录（忽略内容但保留目录结构）
+lib/*
+
+# ADB 可执行文件（忽略内容但保留目录结构）
+bin/*
+
+# Python 运行时（忽略内容但保留目录结构）
+runtime/*
+
+# 设备配置文件（可选，如果不想提交个人配置）
+.adb_devices.json
+
+# 临时文件
+*.tmp
+*.log
+.DS_Store

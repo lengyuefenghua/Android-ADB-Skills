@@ -1,0 +1,16 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(openspec:*)",
+      "Bash(binadb.exe:*)",
+      "Bash(./bin/adb.exe:*)",
+      "Bash(runtime/windows/python.exe:*)",
+      "Bash(./runtime/windows/python.exe:*)",
+      "Bash(runtime/python.exe:*)",
+      "Bash(ls:*)",
+      "Bash(adb-toolkit.bat:*)",
+      "Bash(./runtime/python.exe:*)",
+      "Bash(bin/adb.exe:*)"
+    ]
+  }
+}

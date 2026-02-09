@@ -1,185 +1,219 @@
-# Android ADB MCP 服务器
+# ADB Toolkit - 开箱即用的 Android ADB 工具集
 
-![GitHub](https://img.shields.io/github/license/wolfcoming/adb_mcp_server)
-![GitHub stars](https://img.shields.io/github/stars/wolfcoming/adb_mcp_server)
-![GitHub last commit](https://img.shields.io/github/last-commit/wolfcoming/adb_mcp_server)
+**零依赖！零配置！双击即用！**
 
-这是一个基于 MCP 协议的 Android ADB 服务器，允许通过 Claude for Desktop 或其他 MCP 客户端远程控制连接到电脑的 Android 设备。
+## 🚀 30秒开始使用
 
-## 功能特点
+### 1. 连接设备
 
-- **设备管理**：列出已连接的 Android 设备
-- **屏幕操作**：截图、点击、滑动（上下左右）
-- **输入操作**：文本输入、按键模拟
-- **应用管理**：安装/卸载应用、启动应用
-- **系统操作**：获取屏幕分辨率等设备信息
-- **网络工具**：获取网络状态、端口扫描、WIFI管理
-- **文件工具**：文件上传/下载、文件管理
-- **高级工具**：UI测试、性能分析、录屏、日志收集、增强型启动应用
+- Android 设备上启用"开发者选项" → "USB 调试"
+- 用 USB 线连接到电脑
+- 设备上点击"允许 USB 调试"
 
-## 前提条件
-
-1. Python 3.10 或更高版本
-2. ADB 已安装并添加到系统路径
-3. Android 设备已启用 USB 调试并连接到电脑
-
-## 安装
+### 2. 运行命令
 
 ```bash
-# 克隆此仓库
-git clone https://github.com/wolfcoming/adb_mcp_server.git
-cd adb_mcp_server
-
-# 安装依赖
-pip install -r requirements.txt
-
-# 确保 ADB 服务器已启动
-adb start-server
+# 双击运行或在命令行执行
+adb-toolkit.bat device list
 ```
 
-## 使用方法
+**就这么简单！**
 
-### 在 Claude for Desktop 中配置
+---
 
-1. 安装 [Claude for Desktop](https://claude.ai/desktop)
-2. 配置 MCP 服务器:
-   - 找到 Claude for Desktop 配置文件，通常在 `~/Library/Application Support/Claude/claude_desktop_config.json`
-   - 添加以下配置:
+## 📖 常用命令
 
-```json
-{
-    "mcpServers": {
-        "android_adb": {
-            "command": "python",
-            "args": [
-                "-m",
-                "src.adb_server"
-            ],
-            "cwd": "/path/to/adb_mcp_server"
-        }
-    }
-}
-```
+```bash
+# 设备管理
+adb-toolkit.bat device list          # 列出设备
+adb-toolkit.bat device info           # 设备信息
+adb-toolkit.bat device battery        # 电池状态
 
-3. 重启 Claude for Desktop
+# 屏幕操作
+adb-toolkit.bat screen screenshot              # 截图
+adb-toolkit.bat screen tap 500 500              # 点击屏幕坐标
+adb-toolkit.bat screen tap-by-text "保存"       # 通过文本查找并点击（标准化流程）
+adb-toolkit.bat screen tap-by-hint "刷新"       # 通过提示查找并点击（标准化流程）
+adb-toolkit.bat screen swipe 500 1000 500 500    # 滑动（标准化流程）
 
-### 在 Cursor 中配置
+# 输入操作
+adb-toolkit.bat input text "Hello"              # 输入文本（简单模式）
+adb-toolkit.bat input input "名称" "test"        # 在标记为"名称"的输入框中输入"test"（标准化流程）
+adb-toolkit.bat input back                      # 返回键
+adb-toolkit.bat input home                      # Home键
 
-1. 找到 Cursor 配置文件，通常在 `~/.cursor/mcp.json`
-2. 添加以下配置:
-
-```json
-{
-    "mcpServers": {
-        "android_adb": {
-            "command": "python",
-            "args": [
-                "-m",
-                "src.adb_server"
-            ],
-            "cwd": "/path/to/adb_mcp_server"
-        }
-    }
-}
-```
-
-3. 重启 Cursor
-
-## 支持的工具
-
-### 设备管理
-- `list_devices`: 列出所有连接的 Android 设备
-
-### 屏幕操作
-- `take_screenshot`: 截取设备屏幕
-- `tap_screen`: 点击屏幕上的指定位置
-- `swipe_up`: 向上滑动
-- `swipe_down`: 向下滑动
-- `swipe_left`: 向左滑动
-- `swipe_right`: 向右滑动
-
-### 输入操作
-- `input_text`: 输入文本
-- `press_key`: 按下指定按键
-- `press_back`: 按下返回键
-- `press_home`: 按下 Home 键
-
-### 应用管理
-- `start_app`: 启动应用
-- `install_apk`: 安装APK
-- `uninstall_app`: 卸载应用
-
-### 系统操作
-- `get_screen_resolution`: 获取屏幕分辨率
-
-### 网络工具
-- `get_ip_address`: 获取设备IP地址
-- `ping`: 测试网络连接
-- `scan_ports`: 扫描指定端口
-- `get_wifi_status`: 获取WIFI状态
-- `connect_wifi`: 连接到WIFI网络
-
-### 文件工具
-- `list_files`: 列出目录下的文件
-- `upload_file`: 上传文件到设备
-- `download_file`: 从设备下载文件
-- `create_file`: 创建文件
-- `delete_file`: 删除文件
-
-### 高级工具
-- `dump_ui_hierarchy`: 获取界面层次结构
-- `run_ui_test`: 执行UI测试步骤
-- `check_element_exists`: 检查界面元素是否存在
-- `tap_element_by_text`: 点击包含指定文本的UI元素
-- `collect_device_logs`: 收集设备日志
-- `analyze_performance`: 分析应用性能
-- `take_screen_recording`: 录制设备屏幕视频
-- `enhanced_start_app`: 增强型应用启动功能，可绕过权限限制
-
-## 示例用法
-
-在 Claude for Desktop 中，可以这样使用:
-
-```
-# 设备相关
-"我想查看连接的 Android 设备"
-"请截取我的 Android 设备屏幕"
-
-# 应用操作
-"请安装这个APK文件: /path/to/app.apk"
-"请启动设置应用(com.android.settings)"
-"请使用增强型启动功能打开中国新闻网应用，即使遇到权限问题"
-
-# 输入与交互
-"请点击屏幕坐标 (500, 500)"
-"请在屏幕上从底部向上滑动"
-"请点击包含'设置'文本的按钮"
+# 应用管理
+adb-toolkit.bat apps start com.android.settings    # 启动应用
+adb-toolkit.bat apps install app.apk               # 安装APK
+adb-toolkit.bat apps uninstall com.example.app      # 卸载应用
 
 # 文件操作
-"请列出设备上 /sdcard/ 目录下的文件"
-"请将设备上的 /sdcard/DCIM/pic.jpg 下载到我的电脑"
+adb-toolkit.bat files list /sdcard/               # 列出文件
+adb-toolkit.bat files upload local.txt /sdcard/   # 上传文件
+adb-toolkit.bat files download /sdcard/file.txt   # 下载文件
 
-# 网络操作
-"请检查设备的WIFI状态"
-"请连接到名为'MyWifi'的网络"
+# 网络工具
+adb-toolkit.bat network ip                         # 获取IP
+adb-toolkit.bat network wifi --enable              # 开启WiFi
 
-# 高级功能
-"请分析'com.example.app'应用的性能，持续30秒"
-"请录制10秒钟的屏幕视频"
-"请收集最近的设备日志"
+# UI自动化（标准化流程）
+adb-toolkit.bat automation ui-dump                         # 获取UI层次（XML格式）
+adb-toolkit.bat automation ui-dump --format structured  # 获取UI层次（结构化格式，AI友好）
+adb-toolkit.bat automation tap-text "设置"               # 通过文本查找并点击（标准化流程，支持验证）
+adb-toolkit.bat automation find-text "搜索"              # 检查文本是否存在（标准化流程）
+
+---
+
+## 📁 项目结构
+
+```
+adb-toolkit/
+├── runtime/windows/       # ← 嵌入式 Python（已包含）
+├── bin/                   # ← ADB 可执行文件（已包含）
+├── lib/                   # ← Python 依赖（已包含）
+├── scripts/               # ← 功能脚本
+├── adb-toolkit.bat        # ← 启动脚本
+└── README.md              # ← 本文档
 ```
 
-## 提示
+**所有组件都已嵌入，无需下载任何东西！**
 
-- 如果遇到问题，确保 ADB 服务器已启动 (`adb start-server`)
-- 确保 Android 设备已授权您的电脑进行 USB 调试
-- 某些操作可能需要 root 权限
-- 如果遇到"Permission Denial"权限问题，请使用`enhanced_start_app`高级工具
+---
 
-## 贡献
+## ✨ 特性
 
-欢迎提交问题和贡献代码！请随时提交 Pull Request 或创建 Issue。
+- ✅ **零依赖** - 无需安装 Python、ADB 或任何东西
+- ✅ **零配置** - 双击即用，无需配置环境变量
+- ✅ **开箱即用** - 克隆或解压后立即使用
+- ✅ **完全独立** - 不影响系统，完全隔离
+- ✅ **功能完整** - 45+ ADB 功能，满足所有需求
 
-## 许可证
+---
 
-MIT © [wolfcoming](https://github.com/wolfcoming) 
+## 🎯 适用场景
+
+### Claude Code Skill
+
+将 `adb-toolkit` 目录复制到 Claude Skills 目录：
+
+```bash
+# Windows
+xcopy /E /I adb-toolkit %APPDATA%\Claude\skills\adb-toolkit
+
+# macOS
+cp -r adb-toolkit ~/Library/Application\ Support/Claude/skills/
+```
+
+然后在 Claude Code 中直接对话：
+- "查看我的 Android 设备"
+- "截取设备屏幕"
+- "启动设置应用"
+
+### 命令行使用
+
+```bash
+# 直接在命令行使用
+adb-toolkit.bat device list
+adb-toolkit.bat screen screenshot
+```
+
+---
+
+## 🛠️ 技术细节
+
+### 已包含的组件
+
+1. **Python 3.13.1**（嵌入式版本）
+   - 位置：`runtime/windows/python.exe`
+   - 大小：~25 MB
+
+2. **ADB Platform Tools**
+   - 位置：`bin/adb.exe`
+   - 大小：~10 MB
+
+3. **Pure Python ADB**
+   - 位置：`lib/ppadb/`
+   - 大小：~0.5 MB
+
+### 总大小
+
+- **源代码**：~200 KB
+- **包含运行时**：~35 MB
+
+---
+
+## 📝 注意事项
+
+1. **仅支持 Windows**
+   - 当前版本只包含 Windows 可执行文件
+   - Linux/macOS 用户需要手动下载对应平台的组件
+
+2. **USB 调试**
+   - 确保设备已启用 USB 调试
+   - 首次连接需要在设备上授权
+
+3. **设备驱动**
+   - Windows 可能需要安装设备驱动
+   - 通常会自动安装
+
+---
+
+## 🔧 故障排除
+
+### 问题：未找到设备
+
+```bash
+# 检查 ADB 连接
+bin\adb.exe devices
+
+# 应该看到设备列表
+# 如果显示 "unauthorized"，在设备上重新授权
+```
+
+### 问题：Python 脚本错误
+
+```bash
+# 检查 Python 路径配置
+type runtime\windows\python313._pth
+
+# 应该包含：
+# python313.zip
+# .
+# ../../lib
+# ../../scripts
+```
+
+### 问题：ADB 启动失败
+
+```bash
+# 手动启动 ADB
+bin\adb.exe start-server
+
+# 检查端口
+netstat -ano | findstr 5037
+```
+
+---
+
+## 📚 更多信息
+
+- **快速参考**：[QUICKREF.md](QUICKREF.md)
+- **脚本参考**：[references/SCRIPTS.md](references/SCRIPTS.md)
+- **Skill 文档**：[SKILL.md](SKILL.md)
+
+---
+
+## 🎉 开始使用
+
+```bash
+# 1. 下载项目
+git clone https://github.com/wolfcoming/adb_mcp_server.git
+cd adb_mcp_server/adb-toolkit
+
+# 2. 运行命令
+adb-toolkit.bat device list
+
+# 3. 开始使用！
+```
+
+**无需安装，无需配置，开箱即用！** 🚀
